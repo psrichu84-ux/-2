@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ลอก้อ</title>
+
+  <!-- ฟอนต์หลัก: Angsana New (อังสนานิว) พร้อมฟอนต์สำรองภาษาไทย -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- =======================================================================
+       [1] ฉากหลังคงที่ (Fixed) — ไม่เลื่อนตามเมาส์เวลาเลื่อนลงอ่านเนื้อหาด้านล่าง
+           แก้ไขรูป ความจาง และลายน้ำได้ในเมนูแอดมิน หรือ js/content-data.js
+       ======================================================================= -->
+  <div class="site-bg-fixed" id="siteBgFixed" aria-hidden="true">
+    <img src="assets/hero-drum.jpg" alt="" class="bg-image-layer" id="heroBgImage" />
+    <div class="bg-dim-overlay" id="bgDimOverlay"></div>
+    <div class="bg-celestial-rays"></div>
+    <div class="bg-golden-motes"></div>
+    <div class="bg-thai-pattern"></div>
+    <div class="bg-cloud-sea-curtain" id="cloudSeaCurtain">
+      <img src="assets/heaven-clouds-sea.jpg" alt="" class="cloud-sea-img" />
+    </div>
+    <div class="bg-cloud-scroll-layer" id="cloudWatermarkLayer"></div>
+    <div class="bg-watermark-layer" id="bgWatermarkLayer"></div>
+    <div class="bg-ambient-light"></div>
+  </div>
+
+  <!-- =======================================================================
+       [2] แถบเมนูนำทางด้านบน (Top Navigation Bar)
+       ======================================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand" id="brandLink" aria-label="กลับสู่ด้านบน">
+        <span class="brand-emblem" id="brandEmblem" aria-hidden="true"></span>
+        <span class="brand-name" id="brandName">ลอก้อ</span>
+      </a>
+
+      <nav class="main-nav" aria-label="เมนูหลัก">
+        <button type="button" class="nav-pill active" id="navHomeBtn" data-action="home">
+          <svg class="nav-home-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M10.7 2.3a1 1 0 00-1.4 0l-7 7a1 1 0 001.4 1.4L4 10.4V17a1 1 0 001 1h3.5a.5.5 0 00.5-.5V13.5a1 1 0 012 0v4a.5.5 0 00.5.5H15a1 1 0 001-1v-6.6l.3.3a1 1 0 001.4-1.4l-7-7z" />
+          </svg>
+          <span id="homeLabelText">หน้าหลัก</span>
+        </button>
+
+        <!-- ปุ่มเมนูหลัก (คลิกแล้วพาเลื่อนไปดูหัวข้อนั้นด้านล่าง) -->
+        <div class="nav-items" id="navItems"></div>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-glass-btn" id="searchTrigger" aria-label="ค้นหา" title="ค้นหา (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+        </button>
+
+        <!-- ปุ่มลัดปรับฉากหลัง/ลายน้ำ (แสดงหลังล็อกอินแอดมิน) -->
+        <button type="button" class="admin-glass-btn" id="quickBgBtn" hidden title="ปรับแต่งฉากหลัง ลายน้ำ และธีม">
+          <span>🎨 ปรับแต่งเว็บ</span>
+        </button>
+
+        <!-- ปุ่มเข้าสู่ระบบ / แผงจัดการแอดมิน -->
+        <button type="button" class="admin-glass-btn" id="adminTriggerBtn" title="เข้าสู่ระบบแอดมินเพื่อแก้ไขเว็บ">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="9" width="12" height="8" rx="2" />
+            <path d="M7 9V6.5a3 3 0 016 0V9" />
+          </svg>
+          <span id="adminTriggerLabel">แอดมิน</span>
+        </button>
+
+        <button type="button" class="icon-glass-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนู">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true"></div>
+  </header>
+
+  <!-- =======================================================================
+       [3] ส่วนหัวเว็บไซต์ (Hero Section — กระชับ พื้นที่ว่างน้อย)
+       ======================================================================= -->
+  <main id="top">
+    <section class="hero-section" id="heroSection">
+      <div class="hero-content-wrap">
+        <div class="hero-text-block">
+          <h1 class="hero-title" id="heroTitle">ลอก้อ</h1>
+          <div class="thai-flourish" id="heroMainFlourish" aria-hidden="true"></div>
+
+          <p class="hero-subtitle" id="heroSubtitle" hidden></p>
+          <blockquote class="hero-quote" id="heroQuote" hidden>
+            <span class="quote-mark">“</span>
+            <span id="heroQuoteText"></span>
+            <span class="quote-mark">”</span>
+          </blockquote>
+          <div class="thai-flourish thai-flourish-sm" id="heroBottomFlourish" aria-hidden="true" hidden></div>
+
+          <!-- ปุ่มแก้ไขด่วนสำหรับแอดมิน -->
+          <div class="hero-admin-pills" id="heroAdminPills" hidden>
+            <button type="button" class="glass-chip-btn" id="heroQuickEditBtn">✏️ แก้ไขหัวเว็บ</button>
+            <button type="button" class="glass-chip-btn" id="heroQuickBgBtn">🖼️ เปลี่ยนภาพพื้นหลัง / ลายน้ำ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- เมนูนำทาง 6 ปุ่มด้านล่าง (คลิกแล้วพาเลื่อนลงไปดูหัวข้อนั้นด้านล่าง) -->
+      <div class="menu-cards-dock">
+        <div class="menu-cards-grid" id="menuCardsGrid" role="list"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         [4] พื้นที่เนื้อหาแต่ละหัวข้อด้านล่าง (เลื่อนลงมาดูแทนป๊อปอัพ)
+             พื้นหลังยังคงที่ ไม่เลื่อนตามลงมา
+         ===================================================================== -->
+    <section class="content-sections-wrap" id="contentSectionsWrap" aria-label="เนื้อหาแต่ละหมวดหมู่">
+      <div class="content-sections-container" id="contentSectionsContainer"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter" hidden>
+    <p id="footerText"></p>
+  </footer>
+
+  <!-- ปุ่มลอยกลับขึ้นด้านบน -->
+  <button type="button" class="back-to-top-glass" id="backToTopBtn" hidden aria-label="กลับขึ้นด้านบน" title="กลับขึ้นด้านบน">
+    ↑ ด้านบน
+  </button>
+
+  <!-- =======================================================================
+       [5] หน้าต่างค้นหา / ล็อกอินแอดมิน / แผงจัดการแอดมิน / ภาพขยาย
+       ======================================================================= -->
+
+  <!-- ค้นหา -->
+  <div class="glass-modal-backdrop" id="searchModalBackdrop" aria-hidden="true">
+    <div class="liquid-glass-modal liquid-glass-search" role="dialog" aria-modal="true" aria-label="ค้นหา">
+      <div class="glass-specular-sheen" aria-hidden="true"></div>
+      <div class="search-input-row">
+        <input type="text" id="searchInput" class="search-glass-input" placeholder="ค้นหาหัวข้อหรือข้อมูลในหน้าเว็บ..." autocomplete="off" />
+        <button type="button" class="glass-close-btn" id="searchCloseBtn" aria-label="ปิดค้นหา">✕</button>
+      </div>
+      <div class="search-results-list" id="searchResultsList"></div>
+    </div>
+  </div>
+
+  <!-- ล็อกอินแอดมิน -->
+  <div class="glass-modal-backdrop" id="adminLoginBackdrop" aria-hidden="true">
+    <div class="liquid-glass-modal liquid-glass-login" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+      <div class="glass-specular-sheen" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div>
+            <span class="modal-tag">ระบบจัดการเว็บไซต์</span>
+            <h2 class="modal-title" id="loginModalTitle">เข้าสู่ระบบแอดมิน</h2>
+          </div>
+        </div>
+        <button type="button" class="glass-close-btn" id="loginCloseBtn" aria-label="ปิด">✕</button>
+      </div>
+      <form class="modal-body" id="adminLoginForm">
+        <div class="edit-field-group">
+          <label class="edit-label" for="loginUsername">ชื่อผู้ใช้ (Username)</label>
+          <input type="text" id="loginUsername" class="glass-input" placeholder="admin" required autocomplete="username" />
+        </div>
+        <div class="edit-field-group">
+          <label class="edit-label" for="loginPassword">รหัสผ่าน (Password)</label>
+          <input type="password" id="loginPassword" class="glass-input" placeholder="รหัสผ่านแอดมิน" required autocomplete="current-password" />
+        </div>
+        <p class="login-error-msg" id="loginErrorMsg" hidden>ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</p>
+        <p class="login-hint">ค่าเริ่มต้น: <code>admin</code> / <code>loko1234</code></p>
+        <button type="submit" class="glass-primary-btn login-submit-btn">เข้าสู่ระบบ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- แผงจัดการแอดมิน (ออกแบบใหม่ให้แก้ไขง่าย ใส่ข้อมูลและรูปโชว์ไว ปรับแต่งได้มาก) -->
+  <div class="glass-modal-backdrop" id="adminStudioBackdrop" aria-hidden="true">
+    <div class="liquid-glass-modal liquid-glass-studio" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+      <div class="glass-specular-sheen" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div>
+            <span class="modal-tag">โหมดแอดมิน • แก้ไขง่าย ปรับแต่งได้ทุกจุด</span>
+            <h2 class="modal-title" id="studioTitle">จัดการข้อมูลและปรับแต่งเว็บไซต์</h2>
+          </div>
+        </div>
+        <div class="modal-header-actions">
+          <span class="save-toast" id="studioSaveToast" hidden>บันทึกแล้ว</span>
+          <button type="button" class="glass-chip-btn" id="adminLogoutBtn">ออกจากระบบ</button>
+          <button type="button" class="glass-close-btn" id="studioCloseBtn" aria-label="ปิด">✕</button>
+        </div>
+      </div>
+
+      <div class="studio-tabs" role="tablist">
+        <button type="button" class="studio-tab active" data-tab="content">📝 ใส่ข้อมูล &amp; รูปโชว์</button>
+        <button type="button" class="studio-tab" data-tab="customize">🎨 ฉากหลัง ลายน้ำ &amp; ธีม</button>
+        <button type="button" class="studio-tab" data-tab="code">💾 เพิ่มเป็นโค้ด / ส่งออก</button>
+        <button type="button" class="studio-tab" data-tab="account">🔐 บัญชีแอดมิน</button>
+      </div>
+
+      <div class="modal-body studio-body" id="studioBody">
+        <section class="studio-pane active" data-pane="content" id="paneContent"></section>
+        <section class="studio-pane" data-pane="customize" id="paneCustomize"></section>
+        <section class="studio-pane" data-pane="code" id="paneCode"></section>
+        <section class="studio-pane" data-pane="account" id="paneAccount"></section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox ดูรูปขยาย -->
+  <div class="glass-modal-backdrop" id="imageLightboxBackdrop" aria-hidden="true">
+    <div class="liquid-glass-modal liquid-glass-lightbox" role="dialog" aria-modal="true" aria-label="ดูรูปภาพขนาดใหญ่">
+      <button type="button" class="glass-close-btn lightbox-close" id="lightboxCloseBtn" aria-label="ปิดภาพ">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       [6] สคริปต์แบ่งตามหน้าที่ (แก้ข้อมูลได้ง่ายที่ js/content-data.js)
+       ======================================================================= -->
+  <script src="js/content-data.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/liquid-glass.js"></script>
+  <script src="js/admin-studio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
